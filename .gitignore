@@ -1,1 +1,5 @@
-argocd_secret
+.vagrant/
+**/node-token
+.DS_Store
+.vscode/
+*.log
