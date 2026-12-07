@@ -114,6 +114,7 @@ kind: Ingress
 metadata:
   name: main-ingress
 spec:
+  ingressClassName: traefik
   rules:
   - host: app1.com
     http:
@@ -144,7 +145,3 @@ spec:
             name: app3-svc
             port:
               number: 80
-
-# faire la meme avec app2 app3
-# voir comment avoir 3 replicas de app2
-#rajouter serice/reseau et ingress
