@@ -1,27 +1,50 @@
 global:
+  edition: ce
   hosts:
     domain: local
+    https: false
+    gitlab:
+      name: gitlab.local
+  gatewayApi:
+    enabled: false
+    installEnvoy: false
   ingress:
+    enabled: true
     configureCertmanager: false
     provider: traefik
+    class: traefik
+    tls:
+      enabled: false
+  kas:
+    enabled: false
 
+nginx-ingress:
+  enabled: false
 certmanager:
   install: false
 prometheus:
   install: false
 gitlab-runner:
   install: false
+registry:
+  enabled: false
 
 gitlab:
+  gitlab-exporter:
+    enabled: false
+  gitlab-shell:
+    minReplicas: 1
+    maxReplicas: 1
   webservice:
     minReplicas: 1
     maxReplicas: 1
-    livenessProbe:
-      initialDelaySeconds: 240
-      timeoutSeconds: 15
-    readinessProbe:
-      initialDelaySeconds: 240
-      timeoutSeconds: 15
+    deployment:
+      livenessProbe:
+        initialDelaySeconds: 240
+        timeoutSeconds: 15
+      readinessProbe:
+        initialDelaySeconds: 240
+        timeoutSeconds: 15
   sidekiq:
     minReplicas: 1
     maxReplicas: 1

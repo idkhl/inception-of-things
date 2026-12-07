@@ -46,14 +46,24 @@ Installs Docker, `kubectl`, and `k3d` if missing, creates the K3d cluster, creat
 
 ### Bonus — Local GitLab + ArgoCD
 
-Helm values for deploying GitLab inside the K3d cluster are located in `bonus/confs/gitlab-values.yaml`.
+```bash
+bash bonus/scripts/install_gitlab.sh
+```
+
+Installs Helm if missing, creates the `gitlab` namespace in the K3d cluster, deploys the official GitLab CE chart using `bonus/confs/gitlab-values.yaml`, registers `gitlab.local` in `/etc/hosts`, and prints the `root` credentials (`http://gitlab.local:8080`).
+
+Once you have created a public repository (e.g. `iot_idakhlao`) on GitLab and pushed `bonus/confs/app.yaml` to it, point ArgoCD to the local GitLab repository:
+
+```bash
+bash bonus/scripts/switch_to_gitlab.sh
+```
 
 ## Project Structure
 
 ```text
 inception-of-things/
-├── p1/      # Vagrantfile + K3s server & worker provisioning scripts
-├── p2/      # Vagrantfile + Kubernetes Deployments, Services & Ingress
-├── p3/      # K3d setup script + ArgoCD manifests
-└── bonus/   # Self-hosted GitLab Helm configuration
+├── p1/      # Vagrantfile + scripts/ (K3s server & worker provisioning)
+├── p2/      # Vagrantfile + scripts/ + confs/ (Deployments, Services & Ingress)
+├── p3/      # scripts/ (Docker/kubectl/k3d/ArgoCD setup) + confs/ (ArgoCD & app manifests)
+└── bonus/   # scripts/ (Helm GitLab deployment & ArgoCD switch) + confs/ (GitLab values & manifests)
 ```
