@@ -39,11 +39,10 @@ curl http://192.168.56.110
 ### Part 3 — K3d & ArgoCD GitOps
 
 ```bash
-cd p3/scripts
-bash start.sh
+bash p3/scripts/start.sh
 ```
 
-Creates the K3d cluster, installs ArgoCD in the `argocd` namespace, configures the `dev` namespace, and applies the ArgoCD `Application` manifest (`p3/app.yaml`).
+Installs Docker, `kubectl`, and `k3d` if missing, creates the K3d cluster, creates the `argocd` and `dev` namespaces, installs and exposes ArgoCD (`http://localhost:8080`), and applies the ArgoCD `Application` manifest (`p3/confs/argo.yaml`). The deployed application is reachable on `http://localhost:8888/`.
 
 ### Bonus — Local GitLab + ArgoCD
 

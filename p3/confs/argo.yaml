@@ -7,6 +7,7 @@ spec:
   project: default
   source:
     repoURL: 'https://github.com/idkhl/iot_idakhlao.git'
+    targetRevision: HEAD
     path: .
   destination:
     server: 'https://kubernetes.default.svc'
@@ -15,3 +16,5 @@ spec:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
